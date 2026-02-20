@@ -17,7 +17,15 @@ namespace WScale
         {
             try
             {
+                //string portName = ConfigurationManager.AppSettings["PORT_NAME"];
                 string portName = ConfigurationManager.AppSettings["PORT_NAME"];
+
+                if (string.IsNullOrEmpty(portName))
+                {
+                    Console.WriteLine("PortName is missing in config!");
+                    Console.ReadLine();
+                    return;
+                }
                 int baudRate = int.Parse(ConfigurationManager.AppSettings["BAUDRATE"]);
                 int dataBits = int.Parse(ConfigurationManager.AppSettings["DATABITS"]);
                 int delayTime = int.Parse(ConfigurationManager.AppSettings["DELAY_TIME"]);
